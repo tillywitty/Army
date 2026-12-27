@@ -1,0 +1,68 @@
+import { SlashCommandBuilder, EmbedBuilder, MessageFlags } from 'discord.js';
+
+const MIN = 100;
+const MAX = 5000;
+const PAYOUT = { per100: 35, step: 50 };
+const GAMEPASS = { per100: 40, step: 100 };
+
+const format = number => number.toLocaleString('en-US');
+const price = (robux, m) => Math.ceil((robux * m.per100) / 100);
+
+// Price of a given R$ amount
+function quote(robux, m) {
+  if (robux % m.step !== 0) return `Only in steps of ${m.step} R$`;
+  let text = `₱${format(price(robux, m))}`;
+  if (m === GAMEPASS) {
+    text += `\nSet gamepass to ${format(Math.ceil((robux * 10) / 7))} R$`;
+  }
+  return text;
+}
+
+// Most R$ a peso budget can buy
+function afford(php, m) {
+  const steps = Math.floor((php * 100) / (m.per100 * m.step));
+  const robux = Math.min(steps * m.step, MAX);
+  if (robux < MIN) return `Minimum is ₱${price(MIN, m)}`;
+  const text = `${format(robux)} R$ for ₱${format(price(robux, m))}`;
+  return m === GAMEPASS
+    ? `${text}\nSet gamepass to ${format(Math.ceil((robux * 10) / 7))} R$`
+    : text;
+}
+
+export default {
+  data: new SlashCommandBuilder()
+    .setName('r-calculator')
+    .setDescription('R$ Calculator')
+    .addIntegerOption(option =>
+      option.setName('robux').setDescription('R$ you want (100 to 5000)')
+        .setMinValue(MIN).setMaxValue(MAX))
+    .addIntegerOption(option =>
+      option.setName('php').setDescription('Or your budget in pesos')
+        .setMinValue(1)),
+
+  async execute(interaction) {
+    const robux = interaction.options.getInteger('robux');
+    const php = interaction.options.getInteger('php');
+
+    // Exactly one of the two must be filled in
+    if ((robux === null) === (php === null)) {
+      return interaction.reply({
+        content: 'Fill in either **robux** or **php**, not both.',
+        flags: MessageFlags.Ephemeral
+      });
+    }
+
+    const show = m => (robux !== null ? quote(robux, m) : afford(php, m));
+
+    const embed = new EmbedBuilder()
+      .setColor(0x210f37)
+      .setTitle('R$ Calculator')
+      .setDescription(robux !== null ? `For ${format(robux)} R$` : `For a ₱${format(php)} budget`)
+      .addFields(
+        { name: 'Group Payout', value: show(PAYOUT), inline: true },
+        { name: 'Gamepass (30% covered)', value: show(GAMEPASS), inline: true }
+      );
+
+    await interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral });
+  },
+};
