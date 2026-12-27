@@ -98,6 +98,7 @@ export default {
 };
 
 async function handleSetup(interaction, guild, client) {
+    logger.warn(`verification setup received in guild ${guild.id}`);
     const verificationChannel = interaction.options.getChannel("verification_channel");
     const verifiedRole = interaction.options.getRole("verified_role");
     const message = interaction.options.getString("message") || botConfig.verification.defaultMessage;
