@@ -24,7 +24,7 @@ export const botConfig = {
     activities: [
       {
         name: "Custom Status", // required by Discord API, not shown in the client
-        state: "surveilling",     // this is what people actually see
+        state: "stalking",     // this is what people actually see
         type: 4,               // Custom
       },
     ],
@@ -93,8 +93,8 @@ export const botConfig = {
   embeds: {
     colors: {
       // Main brand colors.
-      primary: "#210F37",
-      secondary: "#4F1C51",
+      primary: "#336699",
+      secondary: "#2F3136",
 
       // Standard status colors for success/error/warning/info messages.
       success: "#57F287",
@@ -141,7 +141,7 @@ export const botConfig = {
     },
     footer: {
       // Default footer text used in bot embeds.
-      text: "𝔄𝔨𝔦'𝔰 𝔖𝔥𝔬𝔭",
+      text: "Titan Bot",
       // Footer icon URL (null = no icon).
       icon: null,
     },
@@ -302,10 +302,10 @@ export const botConfig = {
   // =========================
   verification: {
     // Message shown when posting the verification panel.
-    defaultMessage: "**[ NOTIFICATION ]**\nA new Player has been detected.\n\n**[ QUEST: Verification ]**\nClick the button below to verify yourself.\n\n**Reward:** Access to the server\n**Penalty for failure:** You remain an E-Rank outsider.\n\n**Will you accept?**",
+    defaultMessage: "Click the button below to verify yourself and gain access to the server!",
 
     // Text on the verification button.
-    defaultButtonText: "Accept Quest",
+    defaultButtonText: "Verify",
 
     // Automatic verification behavior.
     autoVerify: {
@@ -372,11 +372,11 @@ export const botConfig = {
     // Welcome template posted when a user joins.
     // Placeholders: {user}, {server}, {memberCount}
     defaultWelcomeMessage:
-      "**[ NOTIFICATION ]**\nA new Hunter has entered the Gate.\n\nWelcome, {user}, to **{server}**!\n**Guild Members:** {memberCount}\n\n**Arise, Hunter {user}.**",
+      "Welcome {user} to {server}! We now have {memberCount} members!",
     // Goodbye template posted when a user leaves.
     // Placeholders: {user}, {memberCount}
     defaultGoodbyeMessage:
-      "Hunter {user} has left the Guild. We now have {memberCount} members.",
+      "{user} has left the server. We now have {memberCount} members.",
     // Channel ID for welcome messages.
     defaultWelcomeChannel: null,
     // Channel ID for goodbye messages.
@@ -434,14 +434,14 @@ export const botConfig = {
   // GENERIC BOT MESSAGES
   // =========================
   messages: {
-    noPermission: "**[ ACCESS DENIED ]**\nYour rank is too low to use this command.",
-      cooldownActive: "**[ SKILL ON COOLDOWN ]**\nPlease wait {time} before using this skill again.",
-      errorOccurred: "**[ SYSTEM ERROR ]**\nSomething went wrong while executing this command.",
-      missingPermissions:
-        "**[ INSUFFICIENT AUTHORITY ]**\nThe System lacks the permissions required to perform this action.",
-      commandDisabled: "**[ SKILL SEALED ]**\nThis command has been disabled.",
-      maintenanceMode: "**[ GATE CLOSED ]**\nThe System is currently under maintenance.",
-    },
+    noPermission: "You do not have permission to use this command.",
+    cooldownActive: "Please wait {time} before using this command again.",
+    errorOccurred: "An error occurred while executing this command.",
+    missingPermissions:
+      "I am missing required permissions to perform this action.",
+    commandDisabled: "This command has been disabled.",
+    maintenanceMode: "The bot is currently in maintenance mode.",
+  },
 
   // =========================
   // FEATURE TOGGLES
