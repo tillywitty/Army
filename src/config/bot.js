@@ -141,7 +141,7 @@ export const botConfig = {
     },
     footer: {
       // Default footer text used in bot embeds.
-      text: "Titan Bot",
+      text: "𝖆𝖐𝖎'𝖘 𝖘𝖍𝖔𝖕",
       // Footer icon URL (null = no icon).
       icon: null,
     },
@@ -433,15 +433,15 @@ export const botConfig = {
   // =========================
   // GENERIC BOT MESSAGES
   // =========================
-  messages: {
-    noPermission: "You do not have permission to use this command.",
-    cooldownActive: "Please wait {time} before using this command again.",
-    errorOccurred: "An error occurred while executing this command.",
-    missingPermissions:
-      "I am missing required permissions to perform this action.",
-    commandDisabled: "This command has been disabled.",
-    maintenanceMode: "The bot is currently in maintenance mode.",
-  },
+    messages: {
+      noPermission: "**[ ACCESS DENIED ]**\nYour rank is too low to use this command.",
+      cooldownActive: "**[ SKILL ON COOLDOWN ]**\nPlease wait {time} before using this skill again.",
+      errorOccurred: "**[ SYSTEM ERROR ]**\nSomething went wrong while executing this command.",
+      missingPermissions:
+        "**[ INSUFFICIENT AUTHORITY ]**\nThe System lacks the permissions required to perform this action.",
+      commandDisabled: "**[ SKILL SEALED ]**\nThis command has been disabled.",
+      maintenanceMode: "**[ GATE CLOSED ]**\nThe System is currently under maintenance.",
+    },
 
   // =========================
   // FEATURE TOGGLES
