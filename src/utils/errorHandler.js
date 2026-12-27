@@ -366,6 +366,11 @@ function logInteractionError(error, errorType, logData) {
     const isUserError = USER_ERROR_TYPES.has(errorType);
     const isExpectedError = Boolean(error?.context?.expected === true || error?.context?.suppressErrorLog === true);
 
+    // Discord refusals count as user errors, so without this they never reach the logs.
+    if (DISCORD_PERMISSION_CODES.has(error?.code)) {
+        logger.warn(`Discord refused a request (${error.code} ${error.message}): ${error.method} ${error.url}`, logData);
+    }
+
     if (isUserError || isExpectedError) {
         if (errorType !== ErrorTypes.RATE_LIMIT) {
             logger.debug(`User Error [${errorType.toUpperCase()}]: ${error.userMessage || error.message}`, logData);
